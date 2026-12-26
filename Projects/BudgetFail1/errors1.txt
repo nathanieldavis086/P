@@ -1,0 +1,52 @@
+#LTF
+#GiG
+
+
+
+Traceback (most recent call last):
+  File "/Users/apple/Desktop/Projects/Budgeter/Skills.py", line 37, in <module>
+    skills.screen1_stuff()
+  File "/Users/apple/Desktop/Projects/Budgeter/Skills.py", line 19, in screen1_stuff
+    button_label = tk.Button(self.screen1, text="Start", font=("Marker Felt", 32), bg="darkgreen", fg='black', command=self.on_click_start())#
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/tkinter/__init__.py", line 2721, in __init__
+    Widget.__init__(self, master, 'button', cnf, kw)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/tkinter/__init__.py", line 2643, in __init__
+    self.tk.call(
+_tkinter.TclError: can't invoke "button" command: application has been destroyed
+It was bc having the parentheses runs the method immediately during the creation of the button, 
+as opposed to having no parentheses, 
+which is a reference to the method, 
+then it runs the method when the button is clicked
+
+#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new
+maybe bring back tkmacosx? it was tweaking but it might be a part of the same issue thats
+causing it to not be able to run without debugging
+
+#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new#new
+why is the box for the email input not showing?
+
+why is it only visible on clicking it?
+
+
+
+
+class ClassA:
+    def __init__(self):
+        self.__private_data = "Private to ClassA"
+
+    def get_private_data(self):
+        return self.__private_data
+
+
+class ClassB:
+    def use_class_a_data(self, class_a):
+        # Access ClassA's data through a public method
+        data = class_a.get_private_data()
+        print(f"ClassB received: {data}")
+
+
+a = ClassA()
+b = ClassB()
+b.use_class_a_data(a)  # Output: ClassB received: Private to ClassA
+#the computer goes backwards from the object, so then it knows that the class_a parameter is an object of ClassA
